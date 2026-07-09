@@ -7,9 +7,11 @@ function App() {
 
 const [city, setCity] = useState('')
 const [weather, setWeather] = useState(null)
+const [loading, setLoading] = useState(false)
 
 
 const fetchWeather = async (cityName) => {
+  setLoading(true)
   // 1. fetch geocoding URL with city name
   const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1`)
   const geoData = await geoResponse.json()
@@ -23,7 +25,7 @@ const fetchWeather = async (cityName) => {
 
   setCity(cityName)
   setWeather(weatherData.current)
-
+  setLoading(false)
   //4. store in data 
   console.log(weatherData.current)
 }
@@ -45,7 +47,9 @@ const weatherCodeMap = {
     <div>
       <h1>WeatherBoard</h1>
       <SearchBar onSearch={fetchWeather} />
-      {weather !== null ? (
+      {loading ? (
+        <p>Loading...</p>
+      ) : weather !== null ? (
         <>
           <WeatherCard label="City" value={city} />
           <WeatherCard label="Temperature" value={weather?.temperature_2m} />

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function SearchBar() {
+function SearchBar({ onSearch }) {
     const [city, setCity] = useState('')
     return (
         <div>
@@ -9,7 +9,13 @@ function SearchBar() {
                 placeholder="Enter city name"
                 onChange={(e) => setCity(e.target.value)}
             />
-            <button>Search</button>
+            <button
+                onClick={() => {
+                    onSearch(city)
+                }}
+            >
+                Search
+            </button>
         </div>
     )
 }

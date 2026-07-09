@@ -1,9 +1,12 @@
+import { useContext } from 'react'
 
 
-
-function WeatherCard() {
+function WeatherCard({ label, value }) {
     return (
-        <div>WeatherCard</div>
+        <div className="weather-card">
+            <p className="weather-label">{label}</p>
+            <p className="weather-value">{value}</p>
+        </div>
     )
 }
 
